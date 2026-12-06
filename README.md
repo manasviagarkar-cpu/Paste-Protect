@@ -6,7 +6,7 @@
 
 ## Features
 
-- **Single-scan AI analysis**: Evaluates pasted messages, emails, and URLs in one request via the Gemini API (`gemini-2.5-flash`) with automatic transient retry handling.
+- **Single-scan AI analysis**: Evaluates pasted messages, emails, and URLs in one request via the **Groq API** (`llama-3.3-70b-versatile`) — with Gemini fallback if configured — and automatic transient retry handling.
 - **Calibrated Risk Gauge (0–100)**: Semicircular SVG meter and synced horizontal pointer track indicating **Likely Safe** (green), **Suspicious** (amber), or **High Risk** (red).
 - **Interactive Phrase Highlighting**: Re-displays the original message with flagged substrings wrapped in `<mark>` tags; hovering, focusing, or tapping any highlight reveals why it was flagged.
 - **Concrete Next Steps**: Provides message-specific guidance and always includes India's official reporting channels (`cybercrime.gov.in` and helpline `1930`).
@@ -19,7 +19,7 @@
 ## Tech Stack
 
 - **Frontend**: Plain HTML (`index.html`), vanilla CSS (`public/style.css`), and vanilla JavaScript (`public/app.js`) — zero frontend frameworks or client-side bundles.
-- **Backend**: Minimal Express server (`server.ts`) exposing `POST /api/analyze` using the `@google/genai` SDK (`gemini-2.5-flash`) with structured JSON schema output.
+- **Backend**: Minimal Express server (`server.ts`) and Vercel serverless handler (`api/analyze.ts`) sharing `lib/analyze.ts`, calling Groq (`llama-3.3-70b-versatile`) with structured JSON output.
 
 ---
 
@@ -27,11 +27,16 @@
 
 ```text
 .
+├── api/
+│   └── analyze.ts      # Vercel serverless handler for POST /api/analyze
+├── lib/
+│   └── analyze.ts      # Shared Groq/Gemini analysis logic & response validation
 ├── index.html          # Main single-page markup and inline SVG assets
 ├── public/
 │   ├── style.css       # Design tokens, responsive layout, gauge & highlight styles
 │   └── app.js          # Vanilla JS state, form handling, gauge updates, tooltips
-├── server.ts           # Express server, static asset serving, and /api/analyze route
+├── server.ts           # Express server for local dev and Node production runs
+├── vercel.json         # Vercel static build configuration
 ├── package.json        # Scripts and server dependencies
 ├── tsconfig.json       # TypeScript configuration for server checks
 ├── vite.config.ts      # Static build configuration
@@ -45,7 +50,7 @@
 ### Prerequisites
 
 - **Node.js** v20+ (tested on Node v22)
-- A **Gemini API key**
+- A **Groq API key** (`GROQ_API_KEY`)
 
 ### 1. Install dependencies
 
@@ -55,13 +60,13 @@ npm install
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env` and add your Gemini API key:
+Copy `.env.example` to `.env` and add your Groq API key:
 
 ```env
-GEMINI_API_KEY="your-gemini-api-key"
+GROQ_API_KEY="your-groq-api-key"
 ```
 
-> **Note:** `GEMINI_API_KEY` is read strictly on the server inside `server.ts` and is never exposed to the browser.
+> **Note:** `GROQ_API_KEY` is read strictly on the server (`lib/analyze.ts`) and is never exposed to the browser. On Vercel, add `GROQ_API_KEY` under **Settings → Environment Variables** (Production) and redeploy.
 
 ### 3. Run in development
 
