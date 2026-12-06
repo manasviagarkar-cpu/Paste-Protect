@@ -1,0 +1,6 @@
+{
+  "name": "Paste & Protect",
+  "description": "AI scam-detection tool that analyzes suspicious messages, emails, and links in plain language with concrete next steps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

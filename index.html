@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paste &amp; Protect — Know Before You Click</title>
+    <meta
+      name="description"
+      content="AI scam-detection tool that analyzes suspicious messages, emails, and links in plain language with concrete next steps."
+    />
+    <meta property="og:title" content="Paste &amp; Protect" />
+    <meta
+      property="og:description"
+      content="AI scam-detection tool that analyzes suspicious messages, emails, and links in plain language with concrete next steps."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M18 3L5.5 8.2V17.4C5.5 25.1 10.8 31.8 18 33.8C25.2 31.8 30.5 25.1 30.5 17.4V8.2L18 3Z' fill='%23F0FDFA' stroke='%230F766E' stroke-width='2.4'/%3E%3Cpath d='M13.2 18.2L16.5 21.5L23.2 14.5' stroke='%230F766E' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="brand">
+            <span class="brand-mark-wrap" aria-hidden="true">
+              <svg
+                class="brand-mark"
+                width="34"
+                height="34"
+                viewBox="0 0 36 36"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M18 3L5.5 8.2V17.4C5.5 25.1 10.8 31.8 18 33.8C25.2 31.8 30.5 25.1 30.5 17.4V8.2L18 3Z"
+                  fill="#F0FDFA"
+                  stroke="#0F766E"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M13.2 18.2L16.5 21.5L23.2 14.5"
+                  stroke="#0F766E"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <div class="brand-text">
+              <span class="brand-name">Paste &amp; Protect</span>
+              <span class="brand-tagline">Know before you click</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="container">
+          <section class="hero-strip" aria-labelledby="hero-heading">
+            <h1 id="hero-heading" class="hero-title">
+              Spot scams before you tap, reply, or pay
+            </h1>
+            <p class="hero-subtitle">
+              Paste any suspicious SMS, WhatsApp forward, email, or link for an instant risk
+              breakdown and plain-language advice.
+            </p>
+            <ul class="trust-row" aria-label="Service highlights">
+              <li class="trust-chip">Powered by Gemini</li>
+              <li class="trust-chip">Built for Indian users</li>
+              <li class="trust-chip">Free &amp; private</li>
+            </ul>
+          </section>
+
+          <section class="card input-card" aria-labelledby="input-label">
+            <form id="analyze-form" novalidate>
+              <div class="input-header">
+                <label id="input-label" for="message-input" class="field-label">
+                  Paste the message, email, or link you're unsure about
+                </label>
+
+                <div class="examples-bar" aria-label="Sample scam messages">
+                  <span class="examples-label">Try an example:</span>
+                  <div class="example-chips">
+                    <button type="button" class="example-chip" data-example="job">
+                      Fake job offer
+                    </button>
+                    <button type="button" class="example-chip" data-example="kbc">
+                      KBC lottery SMS
+                    </button>
+                    <button type="button" class="example-chip" data-example="upi">
+                      UPI refund scam
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <textarea
+                id="message-input"
+                name="message"
+                class="message-textarea"
+                rows="6"
+                placeholder="e.g. Dear Customer, Your SBI YONO account is suspended due to incomplete KYC. Verify immediately at http://sbi-kyc-update-alert.in within 2 hours or your account will be permanently blocked."
+                spellcheck="false"
+              ></textarea>
+
+              <div class="input-footer">
+                <div class="input-meta">
+                  <span id="char-counter" class="char-counter">0 / 3,000</span>
+                  <span id="truncation-note" class="truncation-note" hidden>
+                    Trimmed to the 3,000-character limit.
+                  </span>
+                </div>
+                <button type="submit" id="analyze-btn" class="btn-primary" disabled>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="analyze-btn-label">Analyze</span>
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section
+            id="error-panel"
+            class="card error-card"
+            role="alert"
+            aria-live="assertive"
+            hidden
+          >
+            <div class="error-body">
+              <svg
+                class="error-icon"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M10 6V10.5M10 13.75V13.8"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div class="error-copy">
+                <p class="error-title">Couldn't complete the analysis</p>
+                <p id="error-message" class="error-message"></p>
+              </div>
+            </div>
+            <button type="button" id="retry-btn" class="btn-secondary">Try again</button>
+          </section>
+
+          <section
+            id="results-panel"
+            class="card results-card"
+            aria-live="polite"
+            hidden
+          >
+            <div class="results-top">
+              <div id="risk-gauge-wrap" class="risk-gauge-wrap risk-gauge--suspicious">
+                <div class="risk-gauge-visual">
+                  <svg
+                    class="risk-gauge-svg"
+                    width="172"
+                    height="96"
+                    viewBox="0 0 180 100"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <!-- Subtle 3-zone semicircular track: Safe (0-30), Suspicious (30-65), High Risk (65-100) -->
+                    <path
+                      d="M 20 88 A 70 70 0 0 1 48.85 31.37"
+                      stroke="#BBF7D0"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M 54.46 27.64 A 70 70 0 0 1 116.82 23.30"
+                      stroke="#FDE68A"
+                      stroke-width="12"
+                    />
+                    <path
+                      d="M 122.49 25.88 A 70 70 0 0 1 160 88"
+                      stroke="#FECACA"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      id="gauge-fill"
+                      class="gauge-fill"
+                      d="M 20 88 A 70 70 0 0 1 160 88"
+                      stroke="currentColor"
+                      stroke-width="12"
+                      stroke-linecap="round"
+                      stroke-dasharray="219.911"
+                      stroke-dashoffset="219.911"
+                    />
+                    <circle
+                      id="gauge-arc-dot"
+                      cx="20"
+                      cy="88"
+                      r="6"
+                      fill="currentColor"
+                      stroke="#FFFFFF"
+                      stroke-width="2"
+                    />
+                  </svg>
+
+                  <div class="gauge-slider-wrap" aria-hidden="true">
+                    <div id="gauge-track" class="gauge-horizontal-track">
+                      <span class="gauge-zone gauge-zone--safe"></span>
+                      <span class="gauge-zone gauge-zone--suspicious"></span>
+                      <span class="gauge-zone gauge-zone--high"></span>
+                      <span id="gauge-pointer" class="gauge-pointer" style="left: 0%;"></span>
+                    </div>
+                    <div class="gauge-scale-row">
+                      <span>0</span>
+                      <span>50</span>
+                      <span>100</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="risk-verdict-meta">
+                  <span class="risk-score-caption">Risk score</span>
+                  <div class="risk-score-row">
+                    <span id="risk-score" class="risk-score-value">0</span>
+                    <span class="risk-score-max">/ 100</span>
+                  </div>
+                  <div id="risk-badge" class="risk-label-row">
+                    <span id="risk-icon" class="risk-icon" aria-hidden="true"></span>
+                    <span id="risk-label" class="risk-label"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="simple-controls">
+                <label class="toggle-control" for="simple-toggle">
+                  <input type="checkbox" id="simple-toggle" role="switch" />
+                  <span class="toggle-track" aria-hidden="true">
+                    <span class="toggle-thumb"></span>
+                  </span>
+                  <span class="toggle-text">Explain simply</span>
+                </label>
+
+                <select
+                  id="language-select"
+                  class="lang-select"
+                  aria-label="Simple explanation language"
+                >
+                  <option value="en">English</option>
+                  <option value="hi">Hindi</option>
+                  <option value="te">Telugu</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="standard-verdict-block" class="verdict-block">
+              <p id="summary-text" class="summary-text"></p>
+            </div>
+
+            <div id="simple-verdict-block" class="simple-block" hidden>
+              <p id="simple-lang-label" class="simple-kicker"></p>
+              <p id="simple-text" class="simple-text"></p>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="result-section">
+              <div class="section-head">
+                <div class="section-heading-row">
+                  <svg
+                    class="section-icon"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <rect
+                      x="3.25"
+                      y="2.75"
+                      width="13.5"
+                      height="14.5"
+                      rx="2.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M6.5 7.25H13.5M6.5 10.25H13.5M6.5 13.25H10.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <h2 class="section-title">Message reviewed</h2>
+                </div>
+                <p id="highlight-hint" class="section-hint" hidden>
+                  Hover or tap a highlight to see why it was flagged
+                </p>
+              </div>
+              <div id="highlighted-text" class="highlighted-text"></div>
+            </div>
+
+            <div id="reasons-section">
+              <hr class="section-divider" />
+              <div class="result-section">
+                <div class="section-heading-row section-heading-row--spaced">
+                  <svg
+                    class="section-icon section-icon--safe"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                      d="M6.75 10.2L9 12.45L13.5 7.75"
+                      stroke="currentColor"
+                      stroke-width="1.65"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <svg
+                    class="section-icon section-icon--risk"
+                    width="17"
+                    height="17"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M10 3.1L17.3 15.9H2.7L10 3.1Z"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M10 8V11.2M10 13.6V13.7"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <h2 class="section-title">Why this looks risky</h2>
+                </div>
+                <ul id="reasons-list" class="bullet-list"></ul>
+              </div>
+            </div>
+
+            <hr class="section-divider" />
+
+            <div class="result-section">
+              <div class="section-heading-row section-heading-row--spaced">
+                <svg
+                  class="section-icon"
+                  width="17"
+                  height="17"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M10 2.5L4 5V9.8C4 13.8 6.6 17.2 10 18.2C13.4 17.2 16 13.8 16 9.8V5L10 2.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M7.5 10.2L9.3 12L12.8 8.3"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <h2 class="section-title">What to do now</h2>
+              </div>
+              <ul id="actions-list" class="bullet-list"></ul>
+            </div>
+
+            <div class="results-actions">
+              <button type="button" id="reset-btn" class="btn-secondary">
+                Analyze another message
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container">
+          <p class="disclaimer">
+            AI-generated analysis — always verify independently before acting.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <div id="flag-tooltip" class="flag-tooltip" role="tooltip" hidden></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
